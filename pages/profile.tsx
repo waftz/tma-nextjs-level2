@@ -18,7 +18,7 @@ export default function ProfilePage() {
       return;
     }
 
-    fetch("https://fakeapi.platzi.com/en/rest/me/", {
+    fetch("https://api.escuelajs.co/api/v1/auth/profile", {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())

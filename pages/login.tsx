@@ -10,6 +10,7 @@ export default function LoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    console.log("kliked");
 
     try {
       const res = await fetch("/api/login", {
@@ -19,14 +20,17 @@ export default function LoginPage() {
       });
       const data = await res.json();
 
-      if (res.ok && data.token) {
-        localStorage.setItem("jwt_token", data.token);
+      console.log("Login response:", data);
+      console.log("Access Token:", data.access_token);
+
+      if (res.ok && data.access_token) {
+        localStorage.setItem("jwt_token", data.access_token);
         router.push("/profile");
       } else {
         setError(data.message || "Login gagal");
       }
     } catch (err) {
-      setError("Something went wrong, please try again later.");
+      setError("Something went wrong, please try again");
     }
   };
 
