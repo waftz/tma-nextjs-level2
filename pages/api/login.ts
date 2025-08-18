@@ -14,13 +14,17 @@ export default async function handler(
     // const response = await fetch("https://fakeapi.platzi.com/en/rest/auth-jwt/", {
     const response = await fetch("https://api.escuelajs.co/api/v1/auth/login", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      //   body: JSON.stringify({ email, password }),
+      body: new URLSearchParams({
+        email: email,
+        password: password,
+      }),
     });
 
     const data = await response.json();
     // console.log(data);
-     
+
     if (!response.ok) {
       return res.status(response.status).json(data);
     }

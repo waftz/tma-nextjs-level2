@@ -15,8 +15,12 @@ export default function LoginPage() {
     try {
       const res = await fetch("/api/login", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        // body: JSON.stringify({ email, password }),
+        body: new URLSearchParams({
+          email: email,
+          password: password,
+        }),
       });
       const data = await res.json();
 
